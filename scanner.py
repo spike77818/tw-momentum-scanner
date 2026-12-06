@@ -401,7 +401,10 @@ def check_holdings(holdings, res, cfg):
             stop, raised = round_down_tick(m), True
         days = None
         if h["entry_date"]:
-            days = int((close.index > h["entry_date"]).sum())
+            try:
+                days = (dt.date.fromisoformat(str(close.index[-1])) - dt.date.fromisoformat(h["entry_date"].replace(".", "-").replace("/", "-"))).days
+            except ValueError:
+                days = None
         pnl = (price / cost - 1) * 100 if cost and not math.isnan(cost) else math.nan
         out.append({**h, "name": names.get(code, ""), "price": price, "pnl": pnl, "stop": stop,
                     "raised": raised, "days": days, "missing": False,
