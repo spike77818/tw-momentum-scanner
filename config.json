@@ -1,0 +1,15 @@
+{
+  "capital": 1000000,
+  "risk_per_trade_pct": 1.0,
+  "max_positions": 5,
+  "breakout_lookback": 20,
+  "volume_ratio_min": 2.0,
+  "min_change_pct": 2.0,
+  "min_price": 10,
+  "min_avg_value_million": 50,
+  "stop_max_pct": 7.0,
+  "trail_ma": 10,
+  "market_ma": 20,
+  "watch_within_pct": 3.0,
+  "backfill_calendar_days": 100
+}
