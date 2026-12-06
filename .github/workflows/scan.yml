@@ -1,0 +1,39 @@
+name: 每日收盤掃描
+
+on:
+  schedule:
+    # 台灣時間週一到週五 15:20（UTC 07:20）；GitHub 排程可能延遲幾分鐘到半小時
+    - cron: "20 7 * * 1-5"
+  workflow_dispatch: {}   # 可在 Actions 頁面手動按「Run workflow」
+  push:
+    paths:
+      - holdings.csv
+      - config.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 掃描並產生儀表板
+        run: python scanner.py
+      - name: 存回資料與儀表板
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "scanner-bot@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "掃描 $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase
+          git push
