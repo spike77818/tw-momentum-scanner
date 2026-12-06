@@ -186,5 +186,22 @@
    "gap": 2.7303754266211566
   }
  ],
- "holdings": []
+ "holdings": [
+  {
+   "code": "1609",
+   "shares": 1620,
+   "cost": 46.04,
+   "entry_date": "2024-05-03",
+   "initial_stop": null,
+   "name": "大亞",
+   "price": 27.65,
+   "pnl": -39.94352736750651,
+   "stop": 42.8,
+   "raised": false,
+   "days": 945,
+   "missing": false,
+   "sell": true,
+   "pnl_amt": -29791.8
+  }
+ ]
 }
