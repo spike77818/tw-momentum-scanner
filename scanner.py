@@ -103,8 +103,13 @@ def num(s):
 def http_json(url, tries=3):
     mock_dir = os.environ.get("SCANNER_MOCK_DIR")
     if mock_dir:  # 測試用：從本機檔案讀取
-        m = re.search(r"date=(\d{8})", url)
-        path = os.path.join(mock_dir, f"{m.group(1)}.json")
+        m = re.search(r"date=(\d{4})/?(\d{2})/?(\d{2})", url)
+        key = "".join(m.groups())
+        if "emerging" in url:
+            key = "emg_" + re.search(r"code=(\w+)", url).group(1) + "_" + key[:6]
+        elif "tpex" in url:
+            key = "tpex_" + key
+        path = os.path.join(mock_dir, f"{key}.json")
         if not os.path.exists(path):
             return {"stat": "很抱歉，沒有符合條件的資料!"}
         with open(path, encoding="utf-8") as f:
@@ -187,6 +192,61 @@ def fetch_day(day):
     raise FetchError(f"{day} 資料格式無法解析")
 
 
+def fetch_tpex_day(day):
+    """上櫃股票每日收盤行情；沒資料回傳 None；連不上則丟 FetchError。"""
+    ds = day.strftime("%Y/%m/%d")
+    j = http_json(f"https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date={ds}&type=EW&response=json")
+    if j is None:
+        raise FetchError(f"{day} 連不上櫃買中心")
+    stocks = []
+    for _title, fields, data in iter_tables(j):
+        fields = [re.sub(r"<[^>]*>", "", str(f)).strip() for f in fields]
+        if "代號" not in fields or "收盤" not in fields:
+            continue
+        ix = {f: fields.index(f) for f in fields}
+        for row in data:
+            code = str(row[ix["代號"]]).strip()
+            if not (len(code) == 4 and code.isdigit() and code[0] != "0"):
+                continue
+            stocks.append({
+                "date": day.isoformat(),
+                "code": code,
+                "name": str(row[ix["名稱"]]).strip(),
+                "open": num(row[ix["開盤"]]),
+                "high": num(row[ix["最高"]]),
+                "low": num(row[ix["最低"]]),
+                "close": num(row[ix["收盤"]]),
+                "volume": num(row[ix["成交股數"]]),
+                "value": num(row[ix["成交金額(元)"]]),
+                "market": "上櫃",
+            })
+    return stocks or None
+
+
+def fetch_emerging(code, today):
+    """興櫃個股最近兩個月的每日成交均價（興櫃沒有收盤價）。回傳 (名稱, Series) 或 None。"""
+    rows, name = [], ""
+    first = today.replace(day=1)
+    for m in [(first - dt.timedelta(days=1)).replace(day=1), first]:
+        j = http_json(f"https://www.tpex.org.tw/www/zh-tw/emerging/historical?date={m.strftime('%Y/%m/%d')}&code={code}&response=json")
+        time.sleep(0 if os.environ.get("SCANNER_MOCK_DIR") else 1.5)
+        if not j or str(j.get("stat", "")).lower() != "ok":
+            continue
+        for t in j.get("tables") or []:
+            sub = str(t.get("subtitle", "")).split()
+            if len(sub) >= 3 and sub[1] == code:
+                name = sub[2]
+            for r in t.get("data") or []:
+                parts = str(r[0]).split("/")
+                price = num(r[5])
+                if len(parts) == 3 and not math.isnan(price) and price > 0:
+                    d = dt.date(int(parts[0]) + 1911, int(parts[1]), int(parts[2]))
+                    rows.append((d.isoformat(), price))
+    if not rows:
+        return None
+    return name, pd.Series(dict(sorted(rows)))
+
+
 def read_lines(path):
     if not os.path.exists(path):
         return set()
@@ -198,28 +258,33 @@ def update_history(cfg, today):
     os.makedirs(DATA_DIR, exist_ok=True)
     prices = pd.read_csv(PRICES_CSV, dtype={"code": str}) if os.path.exists(PRICES_CSV) else pd.DataFrame()
     taiex = pd.read_csv(TAIEX_CSV) if os.path.exists(TAIEX_CSV) else pd.DataFrame(columns=["date", "close"])
-    have = set(prices["date"].unique()) if len(prices) else set()
+    if len(prices):
+        if "market" not in prices.columns:
+            prices["market"] = "上市"
+        prices["market"] = prices["market"].fillna("上市")
     holidays = read_lines(HOLIDAYS_TXT)
-
     start = today - dt.timedelta(days=int(cfg["backfill_calendar_days"]))
-    todo = []
-    d = start
-    while d <= today:
-        iso = d.isoformat()
-        if d.weekday() < 5 and iso not in have and iso not in holidays:
-            todo.append(d)
-        d += dt.timedelta(days=1)
-    # 已經有歷史時，只補最近缺的日期（第一次執行才會整段回補）
-    if have:
-        latest = max(have)
-        todo = [x for x in todo if x.isoformat() > latest]
 
-    if todo:
-        log(f"要下載 {len(todo)} 個交易日的行情")
+    def missing_dates(market):
+        have = set(prices.loc[prices["market"] == market, "date"].unique()) if len(prices) else set()
+        out, d = [], start
+        while d <= today:
+            if d.weekday() < 5 and d.isoformat() not in have and d.isoformat() not in holidays:
+                out.append(d)
+            d += dt.timedelta(days=1)
+        if have:  # 已經有歷史時，只補最近缺的日期（第一次執行才會整段回補）
+            latest = max(have)
+            out = [x for x in out if x.isoformat() > latest]
+        return out
+
+    todo_twse, todo_tpex = missing_dates("上市"), missing_dates("上櫃")
+    if todo_twse or todo_tpex:
+        log(f"要下載 上市 {len(todo_twse)} 天、上櫃 {len(todo_tpex)} 天的行情")
+    pause = 0 if os.environ.get("SCANNER_MOCK_DIR") else REQUEST_PAUSE_SEC
     new_rows, new_taiex, new_holidays, failures = [], [], [], 0
-    for i, d in enumerate(todo):
+    for i, d in enumerate(todo_twse):
         if i:
-            time.sleep(0 if os.environ.get("SCANNER_MOCK_DIR") else REQUEST_PAUSE_SEC)
+            time.sleep(pause)
         try:
             res = fetch_day(d)
         except FetchError as e:
@@ -233,9 +298,23 @@ def update_history(cfg, today):
                 log("今天的行情尚未公布或休市，先用前一個交易日的資料")
             continue
         stocks, idx = res
+        for s in stocks:
+            s["market"] = "上市"
         new_rows.extend(stocks)
         if idx is not None and not math.isnan(idx):
             new_taiex.append({"date": d.isoformat(), "close": idx})
+    for d in todo_tpex:
+        if d.isoformat() in new_holidays:
+            continue
+        time.sleep(pause)
+        try:
+            stocks = fetch_tpex_day(d)
+        except FetchError as e:
+            failures += 1
+            log(f"⚠ {e}")
+            continue
+        if stocks:
+            new_rows.extend(stocks)
 
     if new_rows:
         prices = pd.concat([prices, pd.DataFrame(new_rows)], ignore_index=True)
@@ -382,32 +461,42 @@ def read_holdings():
     return out
 
 
-def check_holdings(holdings, res, cfg):
+def check_holdings(holdings, res, cfg, today):
     close, ma_tr, names = res["close_wide"], res["ma_trail_wide"], res["names"]
+    n_tr = int(cfg["trail_ma"])
     out = []
     for h in holdings:
         code = h["code"]
-        if code not in close.columns or pd.isna(close[code].iloc[-1]):
-            out.append({**h, "name": "", "missing": True})
-            continue
-        price = float(close[code].iloc[-1])
+        note = ""
+        if code in close.columns and not pd.isna(close[code].iloc[-1]):
+            series = close[code].dropna()
+            m = ma_tr[code].iloc[-1]
+            name = names.get(code, "")
+        else:
+            emg = fetch_emerging(code, today)
+            if emg is None:
+                out.append({**h, "name": "", "missing": True})
+                continue
+            name, series = emg
+            m = series.rolling(n_tr).mean().iloc[-1] if len(series) >= n_tr else math.nan
+            note = "興櫃·均價"
+        price = float(series.iloc[-1])
         cost = h["cost"]
         init = h["initial_stop"]
         if math.isnan(init) and not math.isnan(cost):
             init = round_down_tick(cost * (1 - cfg["stop_max_pct"] / 100))
         stop, raised = init, False
-        m = ma_tr[code].iloc[-1]
         if not math.isnan(m) and not math.isnan(cost) and m > cost and m > (init if not math.isnan(init) else -1):
             stop, raised = round_down_tick(m), True
         days = None
         if h["entry_date"]:
             try:
-                days = (dt.date.fromisoformat(str(close.index[-1])) - dt.date.fromisoformat(h["entry_date"].replace(".", "-").replace("/", "-"))).days
+                days = (dt.date.fromisoformat(str(series.index[-1])) - dt.date.fromisoformat(h["entry_date"].replace(".", "-").replace("/", "-"))).days
             except ValueError:
                 days = None
         pnl = (price / cost - 1) * 100 if cost and not math.isnan(cost) else math.nan
-        out.append({**h, "name": names.get(code, ""), "price": price, "pnl": pnl, "stop": stop,
-                    "raised": raised, "days": days, "missing": False,
+        out.append({**h, "name": name, "price": price, "pnl": pnl, "stop": stop,
+                    "raised": raised, "days": days, "missing": False, "mkt_note": note,
                     "sell": (not math.isnan(stop)) and price < stop,
                     "pnl_amt": (price - cost) * h["shares"] if not math.isnan(cost) else math.nan})
     return out
@@ -487,13 +576,14 @@ def render(res, mkt, holds, cfg, log_lines):
     for h in holds:
         if h["missing"]:
             p.append(f'<div class="row"><div class="nm">{e(h["code"])}</div>'
-                     f'<div class="meta">找不到上市行情（上櫃股目前不支援）</div></div>')
+                     f'<div class="meta">找不到行情（請確認代號）</div></div>')
             continue
         tag = '<span class="tag sell">跌破停損，明日賣出</span>' if h["sell"] else (
             '<span class="tag">停損已上移</span>' if h["raised"] else "")
+        note = f' <span class="tag">{e(h["mkt_note"])}</span>' if h.get("mkt_note") else ""
         days = f' · 持有 {h["days"]} 天' if h["days"] is not None else ""
         p.append(
-            f'<div class="row"><div class="top"><div class="nm">{e(h["code"])} {e(h["name"])} · {h["shares"]:,} 股{tag}</div>'
+            f'<div class="row"><div class="top"><div class="nm">{e(h["code"])} {e(h["name"])} · {h["shares"]:,} 股{tag}{note}</div>'
             f'<div class="{updown(h["pnl"])}">{signed(h["pnl"])}</div></div>'
             f'<div class="meta">成本 {fmt_price(h["cost"])} · 現價 {fmt_price(h["price"])} · 停損 {fmt_price(h["stop"])}{days}</div></div>')
     p.append('</div>')
@@ -530,7 +620,7 @@ def render(res, mkt, holds, cfg, log_lines):
         f'<div class="note">條件：收盤突破前 {int(cfg["breakout_lookback"])} 日最高價、成交量 ≥ 20 日均量 {cfg["volume_ratio_min"]} 倍、'
         f'漲幅 ≥ {cfg["min_change_pct"]}%、站上 20 日線、股價 ≥ {cfg["min_price"]} 元、20 日均成交額 ≥ {cfg["min_avg_value_million"]} 百萬。'
         f'停損取當日最低價與 -{cfg["stop_max_pct"]}% 較高者；股數以總資金 {cfg["capital"]:,} 元、每筆風險 {cfg["risk_per_trade_pct"]}% 計算。'
-        f'持倉獲利後停損上移至 {int(cfg["trail_ma"])} 日均線。資料來源：臺灣證券交易所，僅含上市普通股。'
+        f'持倉獲利後停損上移至 {int(cfg["trail_ma"])} 日均線。資料來源：臺灣證券交易所、證券櫃檯買賣中心；掃描上市＋上櫃普通股，興櫃只追蹤持股並以成交均價計。'
         '本頁為程式依規則產生的訊號，不是投資建議。</div>')
 
     doc = ('<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">'
@@ -568,7 +658,7 @@ def main():
         log(f"歷史資料只有 {n_days} 天，至少要 {int(cfg['breakout_lookback']) + 1} 天才能判斷突破")
     res = analyze(prices, cfg)
     mkt = market_filter(taiex, cfg)
-    holds = check_holdings(read_holdings(), res, cfg)
+    holds = check_holdings(read_holdings(), res, cfg, today)
     log(f"掃描 {res['scanned']} 檔（流動性合格 {res['liquid']} 檔）")
     log(f"大盤濾網：{mkt['text']}")
     log(f"產生訊號 {len(res['signals'])} 筆，觀察 {len(res['watch'])} 筆")
