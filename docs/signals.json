@@ -1,189 +1,369 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "market_filter": false,
- "taiex": 36866.52,
+ "taiex": 38267.23,
  "signals": [
   {
    "code": "8926",
    "name": "台汽電",
-   "close": 51.9,
-   "chg": 9.957627118644051,
-   "vr": 6.170212563167123,
-   "prior_high": 49.0,
-   "stop": 48.25,
-   "stop_pct": -7.032755298651249,
-   "shares": 2739,
-   "limit_up": true
+   "close": 54.9,
+   "chg": 5.780346820809257,
+   "vr": 5.216828761990048,
+   "prior_high": 51.9,
+   "stop": 51.5,
+   "stop_pct": -6.193078324225865,
+   "shares": 2941,
+   "limit_up": false
   },
   {
-   "code": "7717",
-   "name": "萊德光電-KY",
-   "close": 803.0,
-   "chg": 10.000000000000009,
-   "vr": 4.22284721647779,
-   "prior_high": 751.0,
-   "stop": 746.0,
-   "stop_pct": -7.098381070983805,
-   "shares": 175,
-   "limit_up": true
+   "code": "3036",
+   "name": "文曄",
+   "close": 186.0,
+   "chg": 4.788732394366191,
+   "vr": 5.1825473593391145,
+   "prior_high": 179.0,
+   "stop": 177.0,
+   "stop_pct": -4.8387096774193505,
+   "shares": 1075,
+   "limit_up": false
   },
   {
-   "code": "6231",
-   "name": "系微",
-   "close": 217.5,
-   "chg": 9.84848484848484,
-   "vr": 4.009420076538122,
-   "prior_high": 202.0,
-   "stop": 204.5,
-   "stop_pct": -5.977011494252871,
-   "shares": 769,
-   "limit_up": true
+   "code": "6277",
+   "name": "宏正",
+   "close": 79.3,
+   "chg": 8.630136986301373,
+   "vr": 4.40003966432402,
+   "prior_high": 78.9,
+   "stop": 73.7,
+   "stop_pct": -7.061790668348033,
+   "shares": 1785,
+   "limit_up": false
   },
   {
    "code": "6614",
    "name": "資拓宏宇",
-   "close": 74.2,
-   "chg": 9.925925925925938,
-   "vr": 3.99784313754003,
-   "prior_high": 67.5,
-   "stop": 69.0,
-   "stop_pct": -7.008086253369273,
-   "shares": 1923,
+   "close": 81.6,
+   "chg": 9.97304582210241,
+   "vr": 4.388232158001808,
+   "prior_high": 74.2,
+   "stop": 75.8,
+   "stop_pct": -7.107843137254899,
+   "shares": 1724,
+   "limit_up": true
+  },
+  {
+   "code": "4571",
+   "name": "鈞興-KY",
+   "close": 183.0,
+   "chg": 6.705539358600587,
+   "vr": 4.299982714694765,
+   "prior_high": 181.0,
+   "stop": 173.5,
+   "stop_pct": -5.191256830601088,
+   "shares": 1052,
+   "limit_up": false
+  },
+  {
+   "code": "2374",
+   "name": "佳能",
+   "close": 58.6,
+   "chg": 8.921933085501866,
+   "vr": 3.3701016424759422,
+   "prior_high": 56.3,
+   "stop": 54.6,
+   "stop_pct": -6.825938566552903,
+   "shares": 2500,
+   "limit_up": false
+  },
+  {
+   "code": "6215",
+   "name": "和椿",
+   "close": 82.2,
+   "chg": 9.893048128342263,
+   "vr": 3.347230845430539,
+   "prior_high": 79.0,
+   "stop": 77.3,
+   "stop_pct": -5.9610705596107145,
+   "shares": 2040,
    "limit_up": true
   },
   {
    "code": "1795",
    "name": "美時",
-   "close": 153.0,
-   "chg": 9.285714285714274,
-   "vr": 3.78745461341924,
-   "prior_high": 149.0,
-   "stop": 142.0,
-   "stop_pct": -7.189542483660127,
-   "shares": 909,
+   "close": 168.0,
+   "chg": 9.80392156862746,
+   "vr": 3.0562381979028617,
+   "prior_high": 154.0,
+   "stop": 156.0,
+   "stop_pct": -7.14285714285714,
+   "shares": 833,
+   "limit_up": true
+  },
+  {
+   "code": "7750",
+   "name": "新代",
+   "close": 1515.0,
+   "chg": 7.067137809187285,
+   "vr": 2.924262743494494,
+   "prior_high": 1470.0,
+   "stop": 1420.0,
+   "stop_pct": -6.270627062706269,
+   "shares": 105,
    "limit_up": false
-  },
-  {
-   "code": "5388",
-   "name": "中磊",
-   "close": 74.1,
-   "chg": 2.9166666666666563,
-   "vr": 2.2822360164644295,
-   "prior_high": 73.5,
-   "stop": 70.0,
-   "stop_pct": -5.533063427800267,
-   "shares": 2439,
-   "limit_up": false
-  }
- ],
- "watch": [
-  {
-   "code": "3596",
-   "name": "智易",
-   "close": 145.5,
-   "chg": 2.8268551236749095,
-   "vr": 1.5898337054982363,
-   "prior_high": 145.5,
-   "gap": 0.0
-  },
-  {
-   "code": "3685",
-   "name": "元創精密",
-   "close": 37.7,
-   "chg": 6.346967559943573,
-   "vr": 1.494604345645456,
-   "prior_high": 37.8,
-   "gap": 0.2652519893899141
-  },
-  {
-   "code": "2474",
-   "name": "可成",
-   "close": 207.5,
-   "chg": 2.4691358024691468,
-   "vr": 1.5856053742909308,
-   "prior_high": 208.5,
-   "gap": 0.48192771084336616
-  },
-  {
-   "code": "2548",
-   "name": "華固",
-   "close": 100.5,
-   "chg": 1.9269776876267741,
-   "vr": 4.94564456122165,
-   "prior_high": 101.0,
-   "gap": 0.4975124378109541
-  },
-  {
-   "code": "3702",
-   "name": "大聯大",
-   "close": 83.2,
-   "chg": 5.717916137229984,
-   "vr": 2.5231275878131205,
-   "prior_high": 83.9,
-   "gap": 0.8413461538461675
-  },
-  {
-   "code": "6753",
-   "name": "龍德造船",
-   "close": 118.0,
-   "chg": 3.5087719298245723,
-   "vr": 4.751390682459407,
-   "prior_high": 119.0,
-   "gap": 0.8474576271186418
-  },
-  {
-   "code": "3661",
-   "name": "世芯-KY",
-   "close": 4495.0,
-   "chg": 9.902200488997547,
-   "vr": 1.750585604263191,
-   "prior_high": 4570.0,
-   "gap": 1.6685205784204626
-  },
-  {
-   "code": "6221",
-   "name": "晉泰",
-   "close": 49.2,
-   "chg": -1.7964071856287345,
-   "vr": 5.776159985966143,
-   "prior_high": 50.1,
-   "gap": 1.8292682926829285
   },
   {
    "code": "3260",
    "name": "威剛",
-   "close": 290.5,
-   "chg": 9.829867674858228,
-   "vr": 3.1582936922303437,
+   "close": 313.0,
+   "chg": 7.745266781411364,
+   "vr": 2.806822059571149,
    "prior_high": 296.0,
-   "gap": 1.8932874354561147
+   "stop": 295.5,
+   "stop_pct": -5.5910543130990416,
+   "shares": 571,
+   "limit_up": false
   },
   {
-   "code": "3036",
-   "name": "文曄",
-   "close": 177.5,
-   "chg": 9.90712074303406,
-   "vr": 2.4649054712230463,
-   "prior_high": 181.0,
-   "gap": 1.9718309859154903
+   "code": "3147",
+   "name": "大綜",
+   "close": 360.5,
+   "chg": 9.908536585365857,
+   "vr": 2.739020075378817,
+   "prior_high": 342.0,
+   "stop": 335.0,
+   "stop_pct": -7.073509015256585,
+   "shares": 392,
+   "limit_up": true
+  },
+  {
+   "code": "5388",
+   "name": "中磊",
+   "close": 76.3,
+   "chg": 2.9689608636977116,
+   "vr": 2.6899242357963766,
+   "prior_high": 74.8,
+   "stop": 74.1,
+   "stop_pct": -2.8833551769331667,
+   "shares": 2621,
+   "limit_up": false
+  },
+  {
+   "code": "8050",
+   "name": "廣積",
+   "close": 59.1,
+   "chg": 6.678700361010836,
+   "vr": 2.6523697190649798,
+   "prior_high": 57.5,
+   "stop": 55.7,
+   "stop_pct": -5.752961082910324,
+   "shares": 2941,
+   "limit_up": false
+  },
+  {
+   "code": "3022",
+   "name": "威強電",
+   "close": 87.3,
+   "chg": 9.94962216624684,
+   "vr": 2.6074075024583374,
+   "prior_high": 82.0,
+   "stop": 81.1,
+   "stop_pct": -7.101947308132884,
+   "shares": 1612,
+   "limit_up": true
+  },
+  {
+   "code": "3005",
+   "name": "神基",
+   "close": 110.0,
+   "chg": 3.7735849056603765,
+   "vr": 2.5033051016832477,
+   "prior_high": 106.5,
+   "stop": 107.0,
+   "stop_pct": -2.7272727272727226,
+   "shares": 1818,
+   "limit_up": false
+  },
+  {
+   "code": "6670",
+   "name": "復盛應用",
+   "close": 288.0,
+   "chg": 3.0411449016100267,
+   "vr": 2.2934230924016963,
+   "prior_high": 284.5,
+   "stop": 279.0,
+   "stop_pct": -3.125,
+   "shares": 694,
+   "limit_up": false
+  },
+  {
+   "code": "6166",
+   "name": "凌華",
+   "close": 115.5,
+   "chg": 10.000000000000009,
+   "vr": 2.2813975529891097,
+   "prior_high": 108.0,
+   "stop": 107.5,
+   "stop_pct": -6.926406926406925,
+   "shares": 1250,
+   "limit_up": true
+  },
+  {
+   "code": "3704",
+   "name": "合勤控",
+   "close": 47.6,
+   "chg": 6.846240179573515,
+   "vr": 2.174740705763016,
+   "prior_high": 46.45,
+   "stop": 44.25,
+   "stop_pct": -7.037815126050429,
+   "shares": 2985,
+   "limit_up": false
+  },
+  {
+   "code": "8234",
+   "name": "新漢",
+   "close": 71.3,
+   "chg": 9.86132511556239,
+   "vr": 2.091773301964385,
+   "prior_high": 69.0,
+   "stop": 66.3,
+   "stop_pct": -7.012622720897621,
+   "shares": 2000,
+   "limit_up": true
+  },
+  {
+   "code": "4105",
+   "name": "東洋",
+   "close": 89.1,
+   "chg": 2.296211251435132,
+   "vr": 2.0873870743571925,
+   "prior_high": 88.5,
+   "stop": 87.5,
+   "stop_pct": -1.7957351290684542,
+   "shares": 2244,
+   "limit_up": false
+  },
+  {
+   "code": "6949",
+   "name": "沛爾*-創",
+   "close": 46.2,
+   "chg": 10.000000000000009,
+   "vr": 2.043304262975578,
+   "prior_high": 45.25,
+   "stop": 43.0,
+   "stop_pct": -6.926406926406936,
+   "shares": 3124,
+   "limit_up": true
+  }
+ ],
+ "watch": [
+  {
+   "code": "3706",
+   "name": "神達",
+   "close": 64.0,
+   "chg": 5.263157894736836,
+   "vr": 1.4987142301888094,
+   "prior_high": 64.0,
+   "gap": 0.0
+  },
+  {
+   "code": "6206",
+   "name": "飛捷",
+   "close": 117.5,
+   "chg": 8.796296296296301,
+   "vr": 2.183845451716869,
+   "prior_high": 117.5,
+   "gap": 0.0
+  },
+  {
+   "code": "6263",
+   "name": "普萊德",
+   "close": 176.0,
+   "chg": 5.705705705705699,
+   "vr": 1.6340795315008974,
+   "prior_high": 176.5,
+   "gap": 0.28409090909091717
   },
   {
    "code": "4743",
    "name": "合一",
-   "close": 45.65,
-   "chg": 9.999999999999986,
-   "vr": 2.9133377436262786,
-   "prior_high": 46.65,
-   "gap": 2.190580503833517
+   "close": 45.4,
+   "chg": -0.5476451259583737,
+   "vr": 2.1594286262103344,
+   "prior_high": 45.65,
+   "gap": 0.5506607929515406
   },
   {
-   "code": "3045",
-   "name": "台灣大",
-   "close": 129.5,
-   "chg": -1.1450381679389277,
-   "vr": 1.1638529733699075,
-   "prior_high": 132.5,
-   "gap": 2.316602316602312
+   "code": "2395",
+   "name": "研華",
+   "close": 706.0,
+   "chg": 2.765647743813693,
+   "vr": 1.8698530201893193,
+   "prior_high": 710.0,
+   "gap": 0.56657223796035
+  },
+  {
+   "code": "7765",
+   "name": "中華資安",
+   "close": 507.0,
+   "chg": 9.97830802603037,
+   "vr": 1.6793258598109204,
+   "prior_high": 510.0,
+   "gap": 0.591715976331364
+  },
+  {
+   "code": "9939",
+   "name": "宏全",
+   "close": 125.5,
+   "chg": 2.0325203252032464,
+   "vr": 1.2506334491811963,
+   "prior_high": 126.5,
+   "gap": 0.7968127490039834
+  },
+  {
+   "code": "2548",
+   "name": "華固",
+   "close": 101.0,
+   "chg": 0.4975124378109541,
+   "vr": 3.4859278904704216,
+   "prior_high": 102.0,
+   "gap": 0.990099009900991
+  },
+  {
+   "code": "6163",
+   "name": "華電網",
+   "close": 42.3,
+   "chg": 6.148055207026348,
+   "vr": 2.1173706714279,
+   "prior_high": 42.8,
+   "gap": 1.1820330969267046
+  },
+  {
+   "code": "2207",
+   "name": "和泰車",
+   "close": 555.0,
+   "chg": 2.0220588235294157,
+   "vr": 1.1082015831165095,
+   "prior_high": 562.0,
+   "gap": 1.2612612612612706
+  },
+  {
+   "code": "6416",
+   "name": "瑞祺電通",
+   "close": 155.5,
+   "chg": 5.782312925170063,
+   "vr": 2.90140873795138,
+   "prior_high": 157.5,
+   "gap": 1.2861736334405238
+  },
+  {
+   "code": "6620",
+   "name": "漢達",
+   "close": 99.8,
+   "chg": 9.309967141292441,
+   "vr": 1.643619814458253,
+   "prior_high": 101.5,
+   "gap": 1.7034068136272618
   }
  ],
  "holdings": [
@@ -194,15 +374,15 @@
    "entry_date": "2024-05-03",
    "initial_stop": null,
    "name": "大亞",
-   "price": 26.05,
-   "pnl": -43.41876629018244,
+   "price": 26.85,
+   "pnl": -41.68114682884448,
    "stop": 42.8,
    "raised": false,
-   "days": 957,
+   "days": 958,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -32383.8
+   "pnl_amt": -31087.799999999996
   },
   {
    "code": "1711",
@@ -211,15 +391,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "永光",
-   "price": 31.0,
-   "pnl": -43.337598245293364,
+   "price": 32.25,
+   "pnl": -41.05282398099068,
    "stop": 50.8,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -2371.0
+   "pnl_amt": -2246.0
   },
   {
    "code": "1732",
@@ -228,15 +408,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "毛寶",
-   "price": 21.9,
-   "pnl": -23.426573426573437,
+   "price": 22.1,
+   "pnl": -22.72727272727273,
    "stop": 26.55,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -134.00000000000006
+   "pnl_amt": -130.0
   },
   {
    "code": "1734",
@@ -245,15 +425,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "杏輝",
-   "price": 27.25,
-   "pnl": -24.910443648387982,
+   "price": 27.4,
+   "pnl": -24.49710664094792,
    "stop": 33.7,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -9582.4
+   "pnl_amt": -9423.400000000001
   },
   {
    "code": "1904",
@@ -262,15 +442,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "正隆",
-   "price": 19.15,
-   "pnl": 5.219780219780223,
-   "stop": 19.45,
+   "price": 19.2,
+   "pnl": 5.494505494505497,
+   "stop": 19.35,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": 9.499999999999993
+   "pnl_amt": 10.0
   },
   {
    "code": "2027",
@@ -279,15 +459,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "大成鋼",
-   "price": 44.2,
-   "pnl": 1.6559337626494974,
-   "stop": 45.55,
+   "price": 47.3,
+   "pnl": 8.785648574057037,
+   "stop": 45.7,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 2880.0000000000236
+   "sell": false,
+   "pnl_amt": 15280.000000000002
   },
   {
    "code": "2301",
@@ -296,15 +476,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "光寶科",
-   "price": 194.5,
-   "pnl": 79.0481450796281,
-   "stop": 205.0,
+   "price": 213.5,
+   "pnl": 96.5387093804658,
+   "stop": 203.5,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 45511.100000000006
+   "sell": false,
+   "pnl_amt": 55581.100000000006
   },
   {
    "code": "2303",
@@ -313,15 +493,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "聯電",
-   "price": 82.6,
-   "pnl": 57.784145176695304,
-   "stop": 86.5,
+   "price": 86.1,
+   "pnl": 64.46991404011459,
+   "stop": 85.6,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 63524.999999999985
+   "sell": false,
+   "pnl_amt": 70874.99999999999
   },
   {
    "code": "2317",
@@ -330,15 +510,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "鴻海",
-   "price": 212.0,
-   "pnl": 69.79016498478296,
-   "stop": 214.0,
+   "price": 216.0,
+   "pnl": 72.99375300336376,
+   "stop": 213.0,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 95854.0
+   "sell": false,
+   "pnl_amt": 100254.0
   },
   {
    "code": "2330",
@@ -347,15 +527,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "台積電",
-   "price": 2020.0,
-   "pnl": 45.51846355554914,
-   "stop": 2115.0,
+   "price": 2090.0,
+   "pnl": 50.56118258965232,
+   "stop": 2090.0,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 26538.119999999995
+   "sell": false,
+   "pnl_amt": 29478.119999999995
   },
   {
    "code": "2337",
@@ -364,15 +544,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "旺宏",
-   "price": 60.8,
-   "pnl": -7.528517110266164,
+   "price": 63.5,
+   "pnl": -3.4220532319391594,
    "stop": 61.1,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": -544.5000000000003
+   "sell": false,
+   "pnl_amt": -247.5
   },
   {
    "code": "2344",
@@ -381,15 +561,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "華邦電",
-   "price": 102.5,
-   "pnl": 65.64318034906269,
-   "stop": 107.5,
+   "price": 112.5,
+   "pnl": 81.80349062702004,
+   "stop": 106.5,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 8123.999999999999
+   "sell": false,
+   "pnl_amt": 10124.0
   },
   {
    "code": "2354",
@@ -398,15 +578,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "鴻準",
-   "price": 46.0,
-   "pnl": -33.197792622712754,
+   "price": 46.6,
+   "pnl": -32.326459483008996,
    "stop": 64.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -2286.0
+   "pnl_amt": -2226.0
   },
   {
    "code": "2356",
@@ -415,15 +595,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "英業達",
-   "price": 39.85,
-   "pnl": -12.166629931672901,
+   "price": 40.3,
+   "pnl": -11.174785100286533,
    "stop": 42.15,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -5023.199999999996
+   "pnl_amt": -4613.7
   },
   {
    "code": "2409",
@@ -432,15 +612,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "友達",
-   "price": 22.45,
-   "pnl": 26.19449128724003,
-   "stop": 23.7,
+   "price": 22.95,
+   "pnl": 29.00505902192243,
+   "stop": 23.35,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": 1398.0
+   "pnl_amt": 1548.0
   },
   {
    "code": "2449",
@@ -449,15 +629,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "京元電子",
-   "price": 156.5,
-   "pnl": -47.97207446808511,
+   "price": 172.0,
+   "pnl": -42.819148936170215,
    "stop": 279.5,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -1443.0
+   "pnl_amt": -1288.0
   },
   {
    "code": "2603",
@@ -466,15 +646,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "長榮",
-   "price": 243.5,
-   "pnl": 2626.7637178051514,
-   "stop": 257.0,
+   "price": 252.0,
+   "pnl": 2721.9484882418815,
+   "stop": 255.0,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": 98519.4
+   "pnl_amt": 102089.4
   },
   {
    "code": "2618",
@@ -483,15 +663,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "長榮航",
-   "price": 44.35,
-   "pnl": 60.05052327679539,
-   "stop": 44.3,
+   "price": 45.6,
+   "pnl": 64.5615301335258,
+   "stop": 44.15,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": false,
-   "pnl_amt": 16640.0
+   "pnl_amt": 17890.0
   },
   {
    "code": "2812",
@@ -500,15 +680,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "台中銀",
-   "price": 14.75,
-   "pnl": -17.413213885778276,
+   "price": 14.7,
+   "pnl": -17.693169092945126,
    "stop": 16.6,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -727.7399999999999
+   "pnl_amt": -739.44
   },
   {
    "code": "2882",
@@ -517,15 +697,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "國泰金",
-   "price": 90.8,
-   "pnl": 96.28188499783832,
-   "stop": 94.3,
+   "price": 94.5,
+   "pnl": 104.28015564202337,
+   "stop": 93.7,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 112240.8
+   "sell": false,
+   "pnl_amt": 121564.8
   },
   {
    "code": "2887",
@@ -534,15 +714,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "台新新光金",
-   "price": 29.35,
-   "pnl": 67.90617848970253,
-   "stop": 31.45,
+   "price": 29.9,
+   "pnl": 71.05263157894734,
+   "stop": 31.05,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": 14386.44
+   "pnl_amt": 15053.039999999997
   },
   {
    "code": "2891",
@@ -553,7 +733,7 @@
    "name": "中信金",
    "price": 54.6,
    "pnl": 50.0,
-   "stop": 59.6,
+   "stop": 58.6,
    "raised": true,
    "days": null,
    "missing": false,
@@ -568,15 +748,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "景碩",
-   "price": 406.0,
-   "pnl": 38.255124974460244,
-   "stop": 481.5,
+   "price": 446.5,
+   "pnl": 52.046584485459356,
+   "stop": 464.0,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": 13480.799999999997
+   "pnl_amt": 18340.799999999996
   },
   {
    "code": "3231",
@@ -585,15 +765,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "緯創",
-   "price": 143.0,
-   "pnl": 289.0097932535365,
-   "stop": 153.5,
+   "price": 144.0,
+   "pnl": 291.73014145810663,
+   "stop": 151.5,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": 57369.600000000006
+   "pnl_amt": 57909.600000000006
   },
   {
    "code": "3712",
@@ -602,15 +782,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "永崴投控",
-   "price": 15.95,
-   "pnl": -54.192992533026995,
+   "price": 16.2,
+   "pnl": -53.475014359563474,
    "stop": 32.35,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -22644.0
+   "pnl_amt": -22344.0
   },
   {
    "code": "4904",
@@ -619,15 +799,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "遠傳",
-   "price": 104.0,
-   "pnl": 1185.5377008652658,
+   "price": 103.0,
+   "pnl": 1173.176761433869,
    "stop": 104.5,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": 2205.93
+   "pnl_amt": 2182.93
   },
   {
    "code": "4916",
@@ -636,15 +816,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "事欣科",
-   "price": 105.0,
-   "pnl": 23.398754260195087,
+   "price": 112.0,
+   "pnl": 31.625337877541426,
    "stop": 107.0,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 5972.999999999999
+   "sell": false,
+   "pnl_amt": 8072.999999999999
   },
   {
    "code": "6139",
@@ -653,15 +833,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "亞翔",
-   "price": 542.0,
-   "pnl": 757.730653584428,
-   "stop": 564.0,
+   "price": 571.0,
+   "pnl": 803.6239911378383,
+   "stop": 558.0,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": 138854.9
+   "sell": false,
+   "pnl_amt": 147264.9
   },
   {
    "code": "6625",
@@ -670,15 +850,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "必應",
-   "price": 66.3,
-   "pnl": -22.66417823399044,
+   "price": 66.8,
+   "pnl": -22.080951825498662,
    "stop": 79.7,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -13601.000000000005
+   "pnl_amt": -13251.000000000005
   },
   {
    "code": "6831",
@@ -687,15 +867,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "邁科",
-   "price": 212.0,
-   "pnl": -45.89214159924453,
+   "price": 227.5,
+   "pnl": -41.93614251805722,
    "stop": 364.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -134857.5
+   "pnl_amt": -123232.5
   },
   {
    "code": "6869",
@@ -704,15 +884,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "雲豹能源",
-   "price": 53.0,
-   "pnl": -77.50328961331125,
+   "price": 54.7,
+   "pnl": -76.78169701600237,
    "stop": 219.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -12781.300000000001
+   "pnl_amt": -12662.3
   },
   {
    "code": "6969",
@@ -721,15 +901,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "成信實業*-創",
-   "price": 19.0,
-   "pnl": -70.4968944099379,
+   "price": 19.2,
+   "pnl": -70.18633540372672,
    "stop": 59.8,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -45763.200000000004
+   "pnl_amt": -45561.600000000006
   },
   {
    "code": "7769",
@@ -755,15 +935,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "僑威",
-   "price": 33.4,
-   "pnl": -39.19533952302932,
+   "price": 34.15,
+   "pnl": -37.82996541052248,
    "stop": 51.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -17224.0
+   "pnl_amt": -16624.0
   },
   {
    "code": "3293",
@@ -772,15 +952,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "鈊象",
-   "price": 797.0,
-   "pnl": -7.769574374522648,
+   "price": 819.0,
+   "pnl": -5.2236906056888905,
    "stop": 803.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
-   "sell": true,
-   "pnl_amt": -469.9799999999999
+   "sell": false,
+   "pnl_amt": -315.9799999999999
   },
   {
    "code": "5309",
@@ -789,15 +969,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "系統電",
-   "price": 45.9,
-   "pnl": -34.01380103507764,
+   "price": 48.4,
+   "pnl": -30.419781483611274,
    "stop": 64.6,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -2366.0000000000005
+   "pnl_amt": -2116.0000000000005
   },
   {
    "code": "6683",
@@ -806,15 +986,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "雍智科技",
-   "price": 701.0,
-   "pnl": -43.74041941878476,
+   "price": 763.0,
+   "pnl": -38.76453640018941,
    "stop": 1155.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -38150.7
+   "pnl_amt": -33810.7
   },
   {
    "code": "6903",
@@ -823,15 +1003,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "巨漢",
-   "price": 212.5,
-   "pnl": -44.909651828999564,
+   "price": 220.0,
+   "pnl": -42.96528659943484,
    "stop": 358.5,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -174962.30000000002
+   "pnl_amt": -167387.30000000002
   },
   {
    "code": "8096",
@@ -840,15 +1020,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "擎亞",
-   "price": 49.55,
-   "pnl": -39.66147101802241,
+   "price": 51.9,
+   "pnl": -36.79980516317585,
    "stop": 76.3,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -9119.600000000002
+   "pnl_amt": -8461.600000000002
   },
   {
    "code": "8255",
@@ -857,15 +1037,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "朋程",
-   "price": 104.0,
-   "pnl": -40.608760207869345,
+   "price": 107.5,
+   "pnl": -38.61001656101879,
    "stop": 162.5,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "",
    "sell": true,
-   "pnl_amt": -35555.00000000001
+   "pnl_amt": -33805.00000000001
   },
   {
    "code": "7813",
@@ -874,15 +1054,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "宇辰系統",
-   "price": 88.38,
-   "pnl": -27.13331684392778,
+   "price": 89.63,
+   "pnl": -26.102728996619685,
    "stop": 112.5,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "興櫃·均價",
    "sell": true,
-   "pnl_amt": -13164.000000000004
+   "pnl_amt": -12664.000000000004
   },
   {
    "code": "7853",
@@ -891,15 +1071,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "政美應用",
-   "price": 264.57,
-   "pnl": 20.511068597977598,
-   "stop": 298.5,
+   "price": 280.58,
+   "pnl": 27.803589323130183,
+   "stop": 294.5,
    "raised": true,
    "days": null,
    "missing": false,
    "mkt_note": "興櫃·均價",
    "sell": true,
-   "pnl_amt": 41427.6
+   "pnl_amt": 56156.799999999996
   },
   {
    "code": "7879",
@@ -908,15 +1088,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "益材科技",
-   "price": 38.28,
-   "pnl": -61.55082362394536,
+   "price": 38.94,
+   "pnl": -60.88790678987546,
    "stop": 92.5,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "興櫃·均價",
    "sell": true,
-   "pnl_amt": -50249.6
+   "pnl_amt": -49708.4
   },
   {
    "code": "7898",
@@ -925,15 +1105,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "乾瞻",
-   "price": 194.17,
-   "pnl": -62.87664423371062,
+   "price": 204.51,
+   "pnl": -60.89973998164576,
    "stop": 486.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "興櫃·均價",
    "sell": true,
-   "pnl_amt": -151280.2
+   "pnl_amt": -146523.8
   },
   {
    "code": "7951",
@@ -942,15 +1122,15 @@
    "entry_date": "",
    "initial_stop": null,
    "name": "大易橙",
-   "price": 397.21,
-   "pnl": -38.24183341884727,
+   "price": 407.12,
+   "pnl": -36.70102772206415,
    "stop": 598.0,
    "raised": false,
    "days": null,
    "missing": false,
    "mkt_note": "興櫃·均價",
    "sell": true,
-   "pnl_amt": -7378.799999999999
+   "pnl_amt": -7081.499999999998
   }
  ]
 }
